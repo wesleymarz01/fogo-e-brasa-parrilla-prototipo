@@ -103,6 +103,29 @@ h2 em{font-style:italic;color:var(--amber)}
 .item.big{flex-direction:column;align-items:stretch;gap:0;padding:0;overflow:hidden}.item.big .thumb{width:100%;height:auto;aspect-ratio:16/11;border:0;border-radius:0}.item.big .tx{padding:14px 16px 16px}.item.big .price{margin-top:8px}
 .search:focus-within{border-color:var(--amber);box-shadow:0 0 0 3px #f59b2366}
 </style><style>
+.agenda{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px;margin-top:8px}
+.ev{--c:var(--amber);position:relative;overflow:hidden;display:flex;flex-direction:column;gap:10px;padding:24px 24px 22px;border-radius:22px;border:1px solid var(--line);
+background:radial-gradient(120% 80% at 100% 0%,color-mix(in srgb,var(--c) 22%,transparent),transparent 60%),linear-gradient(180deg,var(--panel),var(--bg2));transition:transform .25s,border-color .25s,box-shadow .25s}
+.ev::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--c),transparent)}
+.ev:hover{transform:translateY(-4px);border-color:var(--c);box-shadow:0 18px 40px -18px var(--c)}
+.ev-dom{--c:#ef6a4a}.ev-hh{--c:var(--amber)}.ev-mus{--c:#a98bff}
+.ev-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ev-ic{display:grid;place-items:center;width:50px;height:50px;border-radius:16px;font-size:26px;background:color-mix(in srgb,var(--c) 22%,#0000);border:1px solid color-mix(in srgb,var(--c) 55%,transparent)}
+.ev-tag{font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--c);background:color-mix(in srgb,var(--c) 14%,#0000);border:1px solid color-mix(in srgb,var(--c) 40%,transparent);padding:6px 12px;border-radius:999px}
+.ev-time{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:clamp(40px,5.2vw,52px);line-height:1;color:var(--c);margin-top:6px;display:flex;align-items:center;gap:8px}
+.ev-time i{font-style:normal;opacity:.55;font-weight:400}
+.ev h3{margin:2px 0 0;font-size:22px}.ev p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.55;flex:1}
+.ev-deal{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:14px;background:#00000040;border:1px dashed color-mix(in srgb,var(--c) 60%,transparent);font-size:14.5px;color:var(--cream)}
+.ev-deal b{font-family:Georgia,serif;font-size:22px;color:var(--c)}
+.dias{display:flex;gap:6px}.dias b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;font-size:12.5px;font-weight:800;color:#d8bfa566;border:1px solid #ffffff1f}
+.dias b.on{background:var(--c);border-color:var(--c);color:#2a1305}
+.ev-cta{margin-top:6px;align-self:flex-start;text-decoration:none;font-weight:800;font-size:14.5px;color:var(--c);padding:9px 0;border-bottom:2px solid color-mix(in srgb,var(--c) 50%,transparent);transition:gap .2s,border-color .2s;display:inline-flex;gap:6px}
+.ev-cta:hover{border-color:var(--c);gap:10px}
+.eq{display:inline-flex;align-items:flex-end;gap:5px;height:38px}.eq i{width:7px;border-radius:3px;background:var(--c);animation:eq 1s ease-in-out infinite;transform-origin:bottom}
+.eq i:nth-child(1){height:40%}.eq i:nth-child(2){height:90%;animation-delay:-.3s}.eq i:nth-child(3){height:60%;animation-delay:-.6s}.eq i:nth-child(4){height:75%;animation-delay:-.15s}
+@keyframes eq{50%{transform:scaleY(.45)}}
+@media(prefers-reduced-motion:reduce){.eq i{animation:none}.ev{transition:none}}
+</style><style>
 .add{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .adb{display:inline-flex;align-items:center;gap:6px}
 .ad,.st{font:inherit;cursor:pointer;border-radius:999px;border:1.5px solid var(--amber);background:transparent;color:var(--amber);font-weight:700;min-height:44px;padding:0 16px;font-size:14.5px}
@@ -175,10 +198,20 @@ h2 em{font-style:italic;color:var(--amber)}
 <div class="sec-k rv">Experiências</div>
 <h2 class="rv">A noite inteira <em>na brasa</em></h2>
 <p class="lead rv">Happy hour, parrilha, música ao vivo e domingo de almoço — cada dia com o seu ritual.</p>
-<div class="cards">
-<article class="card rv"><div class="ic">🍽️</div><div class="when">Domingo · 11h–23h</div><h3>Almoço de domingo</h3><p>Domingo a casa abre pro almoço: parrilha, espetos e o especial de carne de sol pra família toda.</p></article>
-<article class="card rv"><div class="ic">🍻</div><div class="when">Ter a sex · 17h–20h</div><h3>Happy Hour de boteco</h3><p>Comida de boteco, espetinhos de parrilha e chopp Brahma na caneca a R$ 9,90 em preço especial.</p></article>
-<article class="card rv"><div class="ic">🎶</div><div class="when">Parrilla &amp; música</div><h3>Música ao vivo</h3><p>Show ao vivo pra acompanhar a brasa, o brinde e a conversa que dura mais.</p></article>
+<div class="agenda">
+<article class="ev ev-dom rv"><div class="ev-top"><span class="ev-ic">🍽️</span><span class="ev-tag">Domingo</span></div>
+<div class="ev-time">11h<i>–</i>23h</div><h3>Almoço de domingo</h3>
+<p>A casa abre pro almoço: parrilha, espetos e o especial de carne de sol pra família toda.</p>
+<div class="dias" aria-label="Dias da semana"><b class="on">D</b><b>S</b><b>T</b><b>Q</b><b>Q</b><b>S</b><b>S</b></div><a class="ev-cta" href="#cardapio">Ver o cardápio <span aria-hidden="true">→</span></a></article>
+<article class="ev ev-hh rv"><div class="ev-top"><span class="ev-ic">🍻</span><span class="ev-tag">Happy Hour</span></div>
+<div class="ev-time">17h<i>–</i>20h</div><h3>Happy Hour de boteco</h3>
+<p>Comida de boteco, espetinhos de parrilha e chopp Brahma na caneca em preço especial.</p>
+<div class="ev-deal"><span>Chopp na caneca</span><b>R$ 9,90</b></div>
+<div class="dias" aria-label="Dias da semana"><b>D</b><b>S</b><b class="on">T</b><b class="on">Q</b><b class="on">Q</b><b class="on">S</b><b>S</b></div><a class="ev-cta" href="#cardapio">Ver o cardápio <span aria-hidden="true">→</span></a></article>
+<article class="ev ev-mus rv"><div class="ev-top"><span class="ev-ic">🎶</span><span class="ev-tag">Parrilla &amp; música</span></div>
+<div class="ev-time ev-live"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Ao vivo</div><h3>Música ao vivo</h3>
+<p>Show pra acompanhar a brasa, o brinde e a conversa que dura mais.</p>
+<a class="ev-cta" href="https://wa.me/5564992760609?text=Ol%C3%A1!%20Quero%20reservar%20uma%20mesa%20no%20Fogo%20e%20Brasa%20Parrilla%20e%20M%C3%BAsica.%0APessoas%3A%20%0AData%3A%20%0AHor%C3%A1rio%3A%20" target="_blank" rel="noopener">Reservar pelo WhatsApp <span aria-hidden="true">→</span></a></article>
 </div></section>
 
 <section id="destaques">
