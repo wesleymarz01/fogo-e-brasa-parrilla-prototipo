@@ -373,7 +373,7 @@ function render(){const q=norm($('#q').value.trim());
   if(!itens.length)return '';any=true;
   return `<h3 class="serif" style="font-size:26px;margin:26px 0 4px">${c.icone} ${esc(c.nome)}</h3>
   <p style="color:var(--muted);margin:0 0 16px">${esc(c.nota)}</p>
-  <div class="menu-grid">${itens.map(i=>`<article class="item${BIG.has(foto(i[0]))?(PC[foto(i[0])]>1?" med":" big"):""}">
+  <div class="menu-grid">${itens.map(i=>`<article class="item${(f=>f?(c.id==="drinks"||(BIG.has(f)&&PC[f]>1)?" med":BIG.has(f)?" big":""):"")(foto(i[0]))}">
   ${foto(i[0])?`<img class="thumb" loading="lazy" src="${foto(i[0])}" alt="${esc(i[0])}">`:''}
   <div class="tx">${i[3]?`<span class="tag">${esc(i[3])}</span>`:''}<h3>${esc(i[0])}</h3>${i[1]?`<p>${esc(i[1])}</p>`:''}<div class="price">${preco(c,i)}</div>${addUI(c,i)}</div></article>`).join('')}</div>`}).join('');
  $('#noRes').style.display=any?'none':'block'}
