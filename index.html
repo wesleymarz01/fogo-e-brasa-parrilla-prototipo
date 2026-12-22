@@ -100,7 +100,7 @@ h2 em{font-style:italic;color:var(--amber)}
 .bar{bottom:calc(14px + env(safe-area-inset-bottom))}
 .item{align-items:flex-start}.item .price{margin-top:6px;display:flex;flex-wrap:wrap;gap:2px 14px;white-space:normal}
 .item .pr{white-space:nowrap}.item .pr small{font-size:12px;font-weight:600;color:var(--muted);margin-right:5px}
-.item.big{flex-direction:column;align-items:stretch;gap:0;padding:0;overflow:hidden}.item.big .thumb{width:100%;height:auto;aspect-ratio:16/11;border:0;border-radius:0}.item.big .tx{padding:14px 16px 16px}.item.big .price{margin-top:8px}
+.item.med .thumb{width:230px;height:230px}@media(max-width:600px){.item.med{flex-direction:column;align-items:stretch}.item.med .thumb{width:100%;height:180px}}.item.big{flex-direction:column;align-items:stretch;gap:0;padding:0;overflow:hidden}.item.big .thumb{width:100%;height:auto;aspect-ratio:16/11;border:0;border-radius:0}.item.big .tx{padding:14px 16px 16px}.item.big .price{margin-top:8px}
 .search:focus-within{border-color:var(--amber);box-shadow:0 0 0 3px #f59b2366}
 </style><style>.flogo{display:flex;align-items:center;gap:14px;margin-bottom:8px}.flogo img{height:64px;width:auto}
 .flogo .serif{display:block;font-size:20px;letter-spacing:2px;white-space:nowrap;line-height:1.1}.flogo small{display:block;color:var(--amber);letter-spacing:3.5px;font-size:11px;margin-top:4px}
@@ -328,7 +328,7 @@ const ROT=(c,i)=>c.id==='espetinhos'?['Só o espeto','Com jantinha']:/600 g \/ 1
 const preco=(c,i)=>{const v=i[2].split(' / '),r=v.length>1&&ROT(c,i);return v.map((p,k)=>`<span class="pr">${r?`<small>${r[k]}</small>`:''}R$ ${p}</span>`).join('')};
 function irParaLista(){const tb=$('#tabs'),on=tb.querySelector('.tab.on');if(on){tb.scrollLeft=on.offsetLeft-(tb.clientWidth-on.offsetWidth)/2;on.focus({preventScroll:true})}
  const f=getComputedStyle(tb).position==='sticky'?tb.offsetHeight:0,y=$('#menu').getBoundingClientRect().top+scrollY-$('#top').offsetHeight-f-8;if(scrollY>y)scrollTo(0,y)}
-const BIG=new Set(Object.values(IMG)),BIGSEEN=new Set();const CK='feb_cart_v1';let cart={},cobs='',cmesa='';
+const BIG=new Set(Object.values(IMG)),PC={};MENU.forEach(c=>c.itens.forEach(i=>{const f=foto(i[0]);if(f&&BIG.has(f))PC[f]=(PC[f]||0)+1}));const CK='feb_cart_v1';let cart={},cobs='',cmesa='';
 try{const d=JSON.parse(localStorage.getItem(CK)||'{}');cart=d.c||{};cobs=d.o||'';cmesa=d.m||''}catch(e){}
 const csave=()=>{try{localStorage.setItem(CK,JSON.stringify({c:cart,o:cobs,m:cmesa}))}catch(e){}};
 const num=p=>parseFloat(String(p).replace(/\./g,'').replace(',','.'))||0;
@@ -365,7 +365,7 @@ function waiterShow(){const ks=Object.keys(cart),t=ctot(),w=$('#waiter'),hh=new 
  document.addEventListener('input',e=>{if(e.target.id==='cobs'){cobs=e.target.value;csave()}if(e.target.id==='cmesa'){cmesa=e.target.value;csave()}});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&($('#cartSheet').classList.contains('on')||$('#waiter').classList.contains('on')))cartClose()});
  cartSync()})();
-function render(){BIGSEEN.clear();const q=norm($('#q').value.trim());
+function render(){const q=norm($('#q').value.trim());
  $('#tabs').innerHTML=[{id:'todos',nome:'Todos',icone:'🍽️'}].concat(MENU).map(c=>`<button class="tab ${c.id===atual&&!q?'on':''}" aria-pressed="${c.id===atual&&!q}" data-cat="${c.id}"><span aria-hidden="true">${c.icone}</span> ${c.nome}</button>`).join('');
  document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{atual=t.dataset.cat;$('#q').value='';render();irParaLista()});
  const cats=(q||atual==='todos')?MENU:MENU.filter(c=>c.id===atual);let any=false;
@@ -373,7 +373,7 @@ function render(){BIGSEEN.clear();const q=norm($('#q').value.trim());
   if(!itens.length)return '';any=true;
   return `<h3 class="serif" style="font-size:26px;margin:26px 0 4px">${c.icone} ${esc(c.nome)}</h3>
   <p style="color:var(--muted);margin:0 0 16px">${esc(c.nota)}</p>
-  <div class="menu-grid">${itens.map(i=>`<article class="item${BIG.has(foto(i[0]))&&!BIGSEEN.has(foto(i[0]))&&BIGSEEN.add(foto(i[0]))?" big":""}">
+  <div class="menu-grid">${itens.map(i=>`<article class="item${BIG.has(foto(i[0]))?(PC[foto(i[0])]>1?" med":" big"):""}">
   ${foto(i[0])?`<img class="thumb" loading="lazy" src="${foto(i[0])}" alt="${esc(i[0])}">`:''}
   <div class="tx">${i[3]?`<span class="tag">${esc(i[3])}</span>`:''}<h3>${esc(i[0])}</h3>${i[1]?`<p>${esc(i[1])}</p>`:''}<div class="price">${preco(c,i)}</div>${addUI(c,i)}</div></article>`).join('')}</div>`}).join('');
  $('#noRes').style.display=any?'none':'block'}
