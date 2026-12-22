@@ -100,6 +100,38 @@ h2 em{font-style:italic;color:var(--amber)}
 .item{align-items:flex-start}.item .price{margin-top:6px;display:flex;flex-wrap:wrap;gap:2px 14px;white-space:normal}
 .item .pr{white-space:nowrap}.item .pr small{font-size:12px;font-weight:600;color:var(--muted);margin-right:5px}
 .search:focus-within{border-color:var(--amber);box-shadow:0 0 0 3px #f59b2366}
+</style><style>
+.add{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.adb{display:inline-flex;align-items:center;gap:6px}
+.ad,.st{font:inherit;cursor:pointer;border-radius:999px;border:1.5px solid var(--amber);background:transparent;color:var(--amber);font-weight:700;min-height:44px;padding:0 16px;font-size:14.5px}
+.ad:hover,.st:hover{background:var(--amber);color:#2a1204}.ad:focus-visible,.st:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.st{width:44px;padding:0;font-size:22px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+.adb .qn{min-width:26px;text-align:center;font-weight:800;font-size:17px}.adb em{font-style:normal;color:var(--muted);font-size:12.5px}
+#cartFab{position:fixed;z-index:45;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));width:min(560px,calc(100% - 24px));display:none;align-items:center;justify-content:space-between;gap:10px;padding:13px 20px;border-radius:999px;border:0;cursor:pointer;font:inherit;font-weight:800;font-size:15.5px;color:#2a1204;background:linear-gradient(135deg,var(--amber),var(--orange));box-shadow:0 10px 30px #000b}
+#cartFab.on{display:flex}#cartFab:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(min-width:900px){#cartFab{bottom:22px;left:auto;right:22px;transform:none;width:auto;min-width:320px}}
+#cartSheet,#waiter{position:fixed;inset:0;z-index:100;display:none}
+#cartSheet.on,#waiter.on{display:block}
+#cartSheet .bk{position:absolute;inset:0;background:#000a}
+#cartSheet .pn{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(620px,100%);max-height:92vh;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:24px 24px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom))}
+@media(min-width:900px){#cartSheet .pn{top:50%;bottom:auto;transform:translate(-50%,-50%);border-radius:24px}}
+#cartSheet h2{margin:0;font-size:26px}.ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.cx{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--cream);font-size:22px;cursor:pointer}
+.cnote{color:var(--muted);font-size:13.5px;margin:0 0 14px}
+.crow{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.crow .cn{flex:1;min-width:0}.crow b{display:block;font-size:16px}.crow small{color:var(--muted)}.crow .cs{font-weight:800;color:var(--amber);white-space:nowrap}
+.cin{width:100%;margin:8px 0;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--cream);font:inherit}
+.ctot{display:flex;justify-content:space-between;font-size:20px;font-weight:800;padding:14px 0;border-top:1px solid var(--line);margin-top:6px}
+.cbtns{display:flex;gap:10px;flex-wrap:wrap}.cbtns .btn{flex:1;justify-content:center;border:0;cursor:pointer;font:inherit;font-weight:700}
+.cvazio{text-align:center;color:var(--muted);padding:26px 0}
+#waiter{background:#fbf4e6;color:#1a0f08;overflow:auto;padding:22px 20px 40px}
+#waiter .wi{max-width:720px;margin:auto}#waiter h2{font-size:30px;margin:0 0 4px;color:#1a0f08}
+#waiter .wm{font-size:20px;font-weight:700;margin:0 0 14px;color:#7a3b0b}
+#waiter ul{list-style:none;margin:0;padding:0}#waiter li{display:flex;gap:16px;align-items:baseline;font-size:26px;line-height:1.25;padding:13px 0;border-bottom:2px solid #e3d3b5}
+#waiter li .q{font-weight:900;color:#b4410a;min-width:56px}#waiter li small{display:block;font-size:17px;color:#6b5a45}
+#waiter .wo{margin:16px 0;font-size:21px;padding:12px 14px;background:#fff;border-radius:12px;border:2px dashed #cdb48a;white-space:pre-wrap}
+#waiter .wt{font-size:18px;color:#4a3a28;margin:8px 0 18px}
+#waiter .wb{font:inherit;font-weight:800;font-size:18px;padding:14px 26px;border-radius:999px;border:0;background:#1a0f08;color:#fbf4e6;cursor:pointer}
 </style></head>
 <body>
 <header class="top" id="top"><div class="nav">
@@ -160,7 +192,7 @@ h2 em{font-style:italic;color:var(--amber)}
 <section id="cardapio">
 <div class="sec-k rv">Cardápio</div>
 <h2 class="rv">Escolha o seu <em>momento</em></h2>
-<p class="lead rv">Itens e valores do cardápio oficial da casa. Busque pelo nome ou navegue pelas categorias.</p>
+<p class="lead rv">Itens e valores do cardápio oficial da casa. Busque pelo nome ou navegue pelas categorias. Toque em “+ Adicionar” para montar seu pedido e mostrar ao garçom.</p>
 <label class="search"><span aria-hidden="true">⌕</span><input id="q" type="search" aria-label="Buscar no cardápio" enterkeyhint="search" placeholder="Buscar carne de sol, picanha, drink..."></label>
 <div class="tabs" id="tabs"></div>
 <div id="menu"></div>
@@ -259,6 +291,43 @@ const ROT=(c,i)=>c.id==='espetinhos'?['Só o espeto','Com jantinha']:/600 g \/ 1
 const preco=(c,i)=>{const v=i[2].split(' / '),r=v.length>1&&ROT(c,i);return v.map((p,k)=>`<span class="pr">${r?`<small>${r[k]}</small>`:''}R$ ${p}</span>`).join('')};
 function irParaLista(){const tb=$('#tabs'),on=tb.querySelector('.tab.on');if(on){tb.scrollLeft=on.offsetLeft-(tb.clientWidth-on.offsetWidth)/2;on.focus({preventScroll:true})}
  const f=getComputedStyle(tb).position==='sticky'?tb.offsetHeight:0,y=$('#menu').getBoundingClientRect().top+scrollY-$('#top').offsetHeight-f-8;if(scrollY>y)scrollTo(0,y)}
+const CK='feb_cart_v1';let cart={},cobs='',cmesa='';
+try{const d=JSON.parse(localStorage.getItem(CK)||'{}');cart=d.c||{};cobs=d.o||'';cmesa=d.m||''}catch(e){}
+const csave=()=>{try{localStorage.setItem(CK,JSON.stringify({c:cart,o:cobs,m:cmesa}))}catch(e){}};
+const num=p=>parseFloat(String(p).replace(/\./g,'').replace(',','.'))||0;
+const brl=v=>'R$ '+v.toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+,)/g,'.');
+const ctot=()=>Object.values(cart).reduce((a,x)=>({q:a.q+x.q,t:a.t+x.q*x.p}),{q:0,t:0});
+const ctrl=(key,label)=>{const q=(cart[key]||{}).q||0,nm=esc(key.split('|')[0]),lb=label?' ('+esc(label)+')':'';return q?`<button class="st" data-a="m" aria-label="Tirar um: ${nm}${lb}">−</button><span class="qn" aria-live="polite">${q}</span><button class="st" data-a="p" aria-label="Adicionar mais um: ${nm}${lb}">+</button>${label?`<em>${esc(label)}</em>`:''}`:`<button class="ad" data-a="p" aria-label="Adicionar ${nm}${lb} ao pedido">+ ${label?esc(label):'Adicionar'}</button>`};
+const addUI=(c,i)=>{const v=i[2].split(' / '),r=v.length>1&&ROT(c,i);return `<div class="add">${v.map((p,k)=>`<div class="adb" data-k="${esc(i[0]+'|'+k)}" data-n="${esc(i[0])}" data-l="${r?esc(r[k]):''}" data-p="${p.trim()}">${ctrl(i[0]+'|'+k,r?r[k]:'')}</div>`).join('')}</div>`};
+function cartChange(key,n,l,p,d){const x=cart[key]||(cart[key]={n:n,l:l,p:num(p),q:0});x.q+=d;if(x.q<=0)delete cart[key];csave();cartSync(key)}
+function cartSync(key){document.querySelectorAll('.adb').forEach(b=>{if(!key||b.dataset.k===key)b.innerHTML=ctrl(b.dataset.k,b.closest('.crow')?'':b.dataset.l)});const t=ctot(),f=$('#cartFab');
+ f.classList.toggle('on',t.q>0);f.innerHTML=`<span>🧾 Meu pedido · ${t.q} ${t.q===1?'item':'itens'}</span><span>${brl(t.t)} ›</span>`;if($('#cartSheet').classList.contains('on'))cartDraw()}
+function cartDraw(){const ks=Object.keys(cart),t=ctot(),p=$('#cartSheet .pn');
+ p.innerHTML=`<div class="ch"><h2 class="serif">Meu pedido</h2><button class="cx" data-c="close" aria-label="Fechar">×</button></div>
+ <p class="cnote">Monte seu pedido e mostre esta tela ao garçom, que lança para você. Ele não é enviado automaticamente.</p>
+ ${ks.length?ks.map(k=>{const x=cart[k];return `<div class="crow"><div class="cn"><b>${esc(x.n)}</b><small>${x.l?esc(x.l)+' · ':''}${brl(x.p)}</small></div><div class="adb" data-k="${esc(k)}" data-n="${esc(x.n)}" data-l="${esc(x.l)}" data-p="${String(x.p).replace('.',',')}">${ctrl(k,'')}</div><div class="cs">${brl(x.q*x.p)}</div></div>`}).join(''):'<div class="cvazio">Seu pedido está vazio. Toque em “+ Adicionar” nos itens do cardápio.</div>'}
+ ${ks.length?`<input class="cin" id="cmesa" inputmode="numeric" placeholder="Número da mesa (opcional)" aria-label="Número da mesa" value="${esc(cmesa)}"><textarea class="cin" id="cobs" rows="2" placeholder="Observações (ponto da carne, sem cebola, para dividir…)" aria-label="Observações">${esc(cobs)}</textarea>
+ <div class="ctot"><span>Total</span><span>${brl(t.t)}</span></div>
+ <div class="cbtns"><button class="btn" data-c="show">👨‍🍳 Mostrar ao garçom</button><button class="btn ghost" data-c="clear">Limpar pedido</button></div>`:''}`}
+function cartOpen(){$('#cartSheet').classList.add('on');document.body.style.overflow='hidden';cartDraw();const b=$('#cartSheet .cx');b&&b.focus()}
+function cartClose(){$('#cartSheet').classList.remove('on');$('#waiter').classList.remove('on');document.body.style.overflow=''}
+function waiterShow(){const ks=Object.keys(cart),t=ctot(),w=$('#waiter'),hh=new Date().toTimeString().slice(0,5);
+ w.innerHTML=`<div class="wi"><h2 class="serif">Pedido${cmesa?' · Mesa '+esc(cmesa):''}</h2><p class="wm">${t.q} ${t.q===1?'item':'itens'} · ${brl(t.t)}</p>
+ <ul>${ks.map(k=>{const x=cart[k];return `<li><span class="q">${x.q}×</span><span>${esc(x.n)}${x.l?`<small>${esc(x.l)}</small>`:''}</span></li>`}).join('')}</ul>
+ ${cobs?`<div class="wo"><b>Obs.:</b> ${esc(cobs)}</div>`:''}<p class="wt">Montado pelo cliente às ${hh}. Valores conforme o cardápio, sujeitos a conferência.</p>
+ <button class="wb" data-c="back">← Voltar ao pedido</button></div>`;w.classList.add('on');w.scrollTop=0}
+(function(){const f=document.createElement('button');f.id='cartFab';f.setAttribute('aria-label','Abrir meu pedido');document.body.appendChild(f);
+ const sh=document.createElement('div');sh.id='cartSheet';sh.setAttribute('role','dialog');sh.setAttribute('aria-modal','true');sh.setAttribute('aria-label','Meu pedido');sh.innerHTML='<div class="bk" data-c="close"></div><div class="pn"></div>';document.body.appendChild(sh);
+ const w=document.createElement('div');w.id='waiter';w.setAttribute('role','dialog');w.setAttribute('aria-label','Pedido para o garçom');document.body.appendChild(w);
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-a],[data-c],#cartFab');if(!b)return;
+  if(b.id==='cartFab')return cartOpen();
+  if(b.dataset.a){const a=b.closest('.adb');return cartChange(a.dataset.k,a.dataset.n,a.dataset.l,a.dataset.p,b.dataset.a==='p'?1:-1)}
+  const c=b.dataset.c;if(c==='close')cartClose();else if(c==='show'){cmesa=($('#cmesa')||{}).value||'';cobs=($('#cobs')||{}).value||'';csave();waiterShow()}
+  else if(c==='back'){$('#waiter').classList.remove('on');cartDraw()}
+  else if(c==='clear'){if(confirm('Limpar todo o pedido?')){cart={};cobs='';cmesa='';csave();cartSync();cartDraw()}}});
+ document.addEventListener('input',e=>{if(e.target.id==='cobs'){cobs=e.target.value;csave()}if(e.target.id==='cmesa'){cmesa=e.target.value;csave()}});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&($('#cartSheet').classList.contains('on')||$('#waiter').classList.contains('on')))cartClose()});
+ cartSync()})();
 function render(){const q=norm($('#q').value.trim());
  $('#tabs').innerHTML=[{id:'todos',nome:'Todos',icone:'🍽️'}].concat(MENU).map(c=>`<button class="tab ${c.id===atual&&!q?'on':''}" aria-pressed="${c.id===atual&&!q}" data-cat="${c.id}"><span aria-hidden="true">${c.icone}</span> ${c.nome}</button>`).join('');
  document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{atual=t.dataset.cat;$('#q').value='';render();irParaLista()});
@@ -269,7 +338,7 @@ function render(){const q=norm($('#q').value.trim());
   <p style="color:var(--muted);margin:0 0 16px">${esc(c.nota)}</p>
   <div class="menu-grid">${itens.map(i=>`<article class="item">
   ${foto(i[0])?`<img class="thumb" loading="lazy" src="${foto(i[0])}" alt="${esc(i[0])}">`:''}
-  <div class="tx">${i[3]?`<span class="tag">${esc(i[3])}</span>`:''}<h3>${esc(i[0])}</h3>${i[1]?`<p>${esc(i[1])}</p>`:''}<div class="price">${preco(c,i)}</div></div></article>`).join('')}</div>`}).join('');
+  <div class="tx">${i[3]?`<span class="tag">${esc(i[3])}</span>`:''}<h3>${esc(i[0])}</h3>${i[1]?`<p>${esc(i[1])}</p>`:''}<div class="price">${preco(c,i)}</div>${addUI(c,i)}</div></article>`).join('')}</div>`}).join('');
  $('#noRes').style.display=any?'none':'block'}
 let tq;$('#q').addEventListener('input',()=>{clearTimeout(tq);tq=setTimeout(render,150)});render();
 addEventListener('scroll',()=>$('#top').classList.toggle('solid',scrollY>40),{passive:true});
