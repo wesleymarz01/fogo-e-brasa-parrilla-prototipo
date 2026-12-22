@@ -178,6 +178,8 @@ background:radial-gradient(120% 80% at 100% 0%,color-mix(in srgb,var(--c) 22%,tr
 #waiter .wo{margin:16px 0;font-size:21px;padding:12px 14px;background:#fff;border-radius:12px;border:2px dashed #cdb48a;white-space:pre-wrap}
 #waiter .wt{font-size:18px;color:#4a3a28;margin:8px 0 18px}
 #waiter .wb{font:inherit;font-weight:800;font-size:18px;padding:14px 26px;border-radius:999px;border:0;background:#1a0f08;color:#fbf4e6;cursor:pointer}
+#cartSheet .chh{display:block;margin-top:3px;font-size:12px;font-weight:700;color:var(--amber)}
+#cartSheet .chn{margin:12px 0 0;padding:10px 12px;border-radius:12px;font-size:13px;line-height:1.45;color:var(--cream);background:#f59b2314;border:1px solid #f59b2355}#cartSheet .chn.off{background:#ef6a4a1f;border-color:#ef6a4a88}
 </style></head>
 <body>
 <header class="top" id="top"><div class="nav">
@@ -360,22 +362,26 @@ const num=p=>parseFloat(String(p).replace(/\./g,'').replace(',','.'))||0;
 const brl=v=>'R$ '+v.toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+,)/g,'.');
 const ctot=()=>Object.values(cart).reduce((a,x)=>({q:a.q+x.q,t:a.t+x.q*x.p}),{q:0,t:0});
 const ctrl=(key,label)=>{const q=(cart[key]||{}).q||0,nm=esc(key.split('|')[0]),lb=label?' ('+esc(label)+')':'';return q?`<button class="st" data-a="m" aria-label="Tirar um: ${nm}${lb}">−</button><span class="qn" aria-live="polite">${q}</span><button class="st" data-a="p" aria-label="Adicionar mais um: ${nm}${lb}">+</button>${label?`<em>${esc(label)}</em>`:''}`:`<button class="ad" data-a="p" aria-label="Adicionar ${nm}${lb} ao pedido">+ ${label?esc(label):'Adicionar'}</button>`};
-const addUI=(c,i)=>{const v=i[2].split(' / '),r=v.length>1&&ROT(c,i);return `<div class="add">${v.map((p,k)=>`<div class="adb" data-k="${esc(i[0]+'|'+k)}" data-n="${esc(i[0])}" data-l="${r?esc(r[k]):''}" data-p="${p.trim()}">${ctrl(i[0]+'|'+k,r?r[k]:'')}</div>`).join('')}</div>`};
-function cartChange(key,n,l,p,d){const x=cart[key]||(cart[key]={n:n,l:l,p:num(p),q:0});x.q+=d;if(x.q<=0)delete cart[key];csave();cartSync(key)}
+const addUI=(c,i)=>{const v=i[2].split(' / '),r=v.length>1&&ROT(c,i);const H=c.id==='happy'?' ·HH':'';return `<div class="add">${v.map((p,k)=>`<div class="adb" data-k="${esc(i[0]+H+'|'+k)}" data-n="${esc(i[0])}" data-h="${H?1:''}" data-l="${r?esc(r[k]):''}" data-p="${p.trim()}">${ctrl(i[0]+H+'|'+k,r?r[k]:'')}</div>`).join('')}</div>`};
+function cartChange(key,n,l,p,d,h){const x=cart[key]||(cart[key]={n:n,l:l,p:num(p),q:0,h:h?1:0});x.q+=d;if(x.q<=0)delete cart[key];csave();cartSync(key)}
 function cartSync(key){document.querySelectorAll('.adb').forEach(b=>{if(!key||b.dataset.k===key)b.innerHTML=ctrl(b.dataset.k,b.closest('.crow')?'':b.dataset.l)});const t=ctot(),f=$('#cartFab');
  f.classList.toggle('on',t.q>0);f.innerHTML=`<span>🧾 Meu pedido · ${t.q} ${t.q===1?'item':'itens'}</span><span>${brl(t.t)} ›</span>`;if($('#cartSheet').classList.contains('on'))cartDraw()}
+const hhOn=()=>{const d=new Date(),g=d.getDay(),h=d.getHours();return g>=2&&g<=5&&h>=17&&h<20};
+const hhAviso=ks=>ks.some(k=>cart[k].h)?`<div class="chn ${hhOn()?'ok':'off'}"><b>⏰ Happy Hour: terça a sexta, das 17h às 20h.</b> ${hhOn()?'Os itens marcados 🍻 estão no preço especial agora.':'Agora está fora desse horário: o preço do item marcado 🍻 pode ser o normal. O garçom confirma o valor.'} O total acima usa o preço do Happy Hour.</div>`:'';
 function cartDraw(){const ks=Object.keys(cart),t=ctot(),p=$('#cartSheet .pn');
  p.innerHTML=`<div class="ch"><h2 class="serif">Meu pedido</h2><button class="cx" data-c="close" aria-label="Fechar">×</button></div>
  <p class="cnote">Monte seu pedido e mostre esta tela ao garçom, que lança para você. Ele não é enviado automaticamente.</p>
- ${ks.length?ks.map(k=>{const x=cart[k];return `<div class="crow"><div class="cn"><b>${esc(x.n)}</b><small>${x.l?esc(x.l)+' · ':''}${brl(x.p)}</small></div><div class="adb" data-k="${esc(k)}" data-n="${esc(x.n)}" data-l="${esc(x.l)}" data-p="${String(x.p).replace('.',',')}">${ctrl(k,'')}</div><div class="cs">${brl(x.q*x.p)}</div></div>`}).join(''):'<div class="cvazio">Seu pedido está vazio. Toque em “+ Adicionar” nos itens do cardápio.</div>'}
+ ${ks.length?ks.map(k=>{const x=cart[k];return `<div class="crow"><div class="cn"><b>${esc(x.n)}</b><small>${x.l?esc(x.l)+' · ':''}${brl(x.p)}</small>${x.h?`<span class="chh">🍻 Preço de Happy Hour${HHN[x.n]?' · normal R$ '+HHN[x.n]:''}</span>`:''}</div><div class="adb" data-k="${esc(k)}" data-n="${esc(x.n)}" data-h="${x.h?1:''}" data-l="${esc(x.l)}" data-p="${String(x.p).replace('.',',')}">${ctrl(k,'')}</div><div class="cs">${brl(x.q*x.p)}</div></div>`}).join(''):'<div class="cvazio">Seu pedido está vazio. Toque em “+ Adicionar” nos itens do cardápio.</div>'}
  ${ks.length?`<input class="cin" id="cmesa" inputmode="numeric" placeholder="Número da mesa (opcional)" aria-label="Número da mesa" value="${esc(cmesa)}"><textarea class="cin" id="cobs" rows="2" placeholder="Observações (ponto da carne, sem cebola, para dividir…)" aria-label="Observações">${esc(cobs)}</textarea>
+ ${hhAviso(ks)}
  <div class="ctot"><span>Total</span><span>${brl(t.t)}</span></div>
  <div class="cbtns"><button class="btn" data-c="show">👨‍🍳 Mostrar ao garçom</button><button class="btn ghost" data-c="clear">Limpar pedido</button></div>`:''}`}
 function cartOpen(){$('#cartSheet').classList.add('on');document.body.style.overflow='hidden';cartDraw();const b=$('#cartSheet .cx');b&&b.focus()}
 function cartClose(){$('#cartSheet').classList.remove('on');$('#waiter').classList.remove('on');document.body.style.overflow=''}
 function waiterShow(){const ks=Object.keys(cart),t=ctot(),w=$('#waiter'),hh=new Date().toTimeString().slice(0,5);
  w.innerHTML=`<div class="wi"><h2 class="serif">Pedido${cmesa?' · Mesa '+esc(cmesa):''}</h2><p class="wm">${t.q} ${t.q===1?'item':'itens'} · ${brl(t.t)}</p>
- <ul>${ks.map(k=>{const x=cart[k];return `<li><span class="q">${x.q}×</span><span>${esc(x.n)}${x.l?`<small>${esc(x.l)}</small>`:''}</span></li>`}).join('')}</ul>
+ <ul>${ks.map(k=>{const x=cart[k];return `<li><span class="q">${x.q}×</span><span>${esc(x.n)}${x.l?`<small>${esc(x.l)}</small>`:''}${x.h?`<small>🍻 Preço de Happy Hour (ter–sex, 17h–20h)${HHN[x.n]?' · normal R$ '+HHN[x.n]:''}</small>`:''}</span></li>`}).join('')}</ul>
+ ${ks.some(k=>cart[k].h)?`<p class="wt"><b>Happy Hour:</b> itens marcados 🍻 foram pedidos pelo preço de Happy Hour (terça a sexta, 17h–20h). Confirmar o horário na hora de lançar.</p>`:''}
  ${cobs?`<div class="wo"><b>Obs.:</b> ${esc(cobs)}</div>`:''}<p class="wt">Montado pelo cliente às ${hh}. Valores conforme o cardápio, sujeitos a conferência.</p>
  <button class="wb" data-c="back">← Voltar ao pedido</button></div>`;w.classList.add('on');w.scrollTop=0}
 (function(){const f=document.createElement('button');f.id='cartFab';f.setAttribute('aria-label','Abrir meu pedido');document.body.appendChild(f);
@@ -383,7 +389,7 @@ function waiterShow(){const ks=Object.keys(cart),t=ctot(),w=$('#waiter'),hh=new 
  const w=document.createElement('div');w.id='waiter';w.setAttribute('role','dialog');w.setAttribute('aria-label','Pedido para o garçom');document.body.appendChild(w);
  document.addEventListener('click',e=>{const b=e.target.closest('[data-a],[data-c],#cartFab');if(!b)return;
   if(b.id==='cartFab')return cartOpen();
-  if(b.dataset.a){const a=b.closest('.adb');return cartChange(a.dataset.k,a.dataset.n,a.dataset.l,a.dataset.p,b.dataset.a==='p'?1:-1)}
+  if(b.dataset.a){const a=b.closest('.adb');return cartChange(a.dataset.k,a.dataset.n,a.dataset.l,a.dataset.p,b.dataset.a==='p'?1:-1,a.dataset.h)}
   const c=b.dataset.c;if(c==='close')cartClose();else if(c==='show'){cmesa=($('#cmesa')||{}).value||'';cobs=($('#cobs')||{}).value||'';csave();waiterShow()}
   else if(c==='back'){$('#waiter').classList.remove('on');cartDraw()}
   else if(c==='clear'){if(confirm('Limpar todo o pedido?')){cart={};cobs='';cmesa='';csave();cartSync();cartDraw()}}});
